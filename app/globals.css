@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2ebdd;
+  --color-paper-2: #ece2cc;
+  --color-paper-3: #e3d8bd;
+  --color-navy: #14345a;
+  --color-navy-deep: #0e2747;
+  --color-red: #cc1f2d;
+  --color-red-deep: #9d1521;
+  --color-ink: #1a1b1f;
+  --color-mute: #6e6657;
+}
+
+/* ---------- BASE ---------- */
+:root {
+  color-scheme: light;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-body: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "Courier New", monospace;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+/* ---------- PAPER + GRAIN ---------- */
+.paper-bg {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(60rem 40rem at 12% 4%, rgba(204, 31, 45, 0.06), transparent 60%),
+    radial-gradient(50rem 40rem at 92% 96%, rgba(20, 52, 90, 0.09), transparent 60%),
+    linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 100%);
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.65 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 240px 240px;
+}
+
+/* Faint vertical column rules — like a call sheet / planning paper */
+.rule-cols {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 4.99rem,
+    rgba(20, 52, 90, 0.05) 5rem,
+    rgba(20, 52, 90, 0.05) 5.005rem
+  );
+}
+
+/* ---------- TYPE UTILITIES ---------- */
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 144, "SOFT" 30, "WONK" 0;
+  letter-spacing: -0.025em;
+  line-height: 0.9;
+}
+
+.script {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variation-settings: "opsz" 100, "SOFT" 100, "WONK" 1;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- MARQUEE ---------- */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite;
+}
+
+/* ---------- ENTRANCE ---------- */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  animation: rise 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-50  { animation-delay: 50ms; }
+.rise-100 { animation-delay: 100ms; }
+.rise-200 { animation-delay: 200ms; }
+.rise-300 { animation-delay: 300ms; }
+.rise-400 { animation-delay: 400ms; }
+.rise-500 { animation-delay: 500ms; }
+.rise-600 { animation-delay: 600ms; }
+.rise-700 { animation-delay: 700ms; }
+.rise-800 { animation-delay: 800ms; }
+
+@keyframes blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0.2; }
+}
+.blink { animation: blink 1.4s ease-in-out infinite; }
+
+/* ---------- PLAY-O BRAND MARK ---------- */
+.play-o {
+  display: inline-block;
+  vertical-align: -0.085em;
+  transform-origin: center;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.play-o:hover {
+  transform: scale(1.04) rotate(-3deg);
+}
+.play-tri {
+  transform-origin: 50% 50%;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.play-o:hover .play-tri {
+  transform: scale(1.1);
+}
+
+/* ---------- LINK UNDERLINE ---------- */
+.uline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.uline:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
